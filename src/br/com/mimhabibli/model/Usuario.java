@@ -22,7 +22,7 @@ public abstract class Usuario implements Identificavel {
             throw new IllegalArgumentException("E-mail invalido: não possui o @");
         }
 
-        this.id = id;
+        this.id = id.trim().toUpperCase();
         this.nome = nome;
         this.email = email;
     }

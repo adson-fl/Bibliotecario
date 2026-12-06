@@ -29,7 +29,7 @@ public class Livro implements Identificavel{
             throw new IllegalArgumentException("O ano invalido: O ano deve ser menor ou igual ao atual");
         }
     
-        this.isbn = isbn;
+        this.isbn = isbn.trim().toUpperCase();
         this.titulo = titulo;
         this.autor = autor;
         this.ano = ano;
