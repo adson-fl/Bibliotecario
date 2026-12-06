@@ -1,0 +1,7 @@
+﻿# Roteiro de estudo (nao subir)
+BIBLIOTECA.md
+
+# Arquivos compilados
+*.class
+bin/
+out/
