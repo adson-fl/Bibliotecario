@@ -63,4 +63,29 @@ public class Biblioteca {
         }
         throw new RegistroNaoEncontradoException("ID não localizado");
     }
+    public long contarEmprestimosAtivos(Usuario usuario){
+
+        long qtdEmprestimoAtivo = 0;
+
+        for(Emprestimo emprestimo: emprestimos){
+            if(emprestimo.estaAtivo() == true && emprestimo.getUsuario().getId().equals(usuario.getId())){
+                qtdEmprestimoAtivo++;
+            }
+        }
+        return qtdEmprestimoAtivo;
+    }
+    public Emprestimo emprestar(String isbn, String idUsuario){
+
+        Livro livro = buscarLivroPorIsbn(isbn);
+        Usuario usuario = buscarUsuarioPorId(idUsuario);
+
+        if(!livro.estaDisponivel()){
+            throw new LivroIndisponivelException("O livro esta indisponivel");
+        }
+        if(contarEmprestimosAtivos(usuario) >= usuario.getLimiteLivros()) { 
+            throw new LimiteEmprestimosException("Usuario atigiu o limiote de emprestimos");
+        }
+        
+
+    }
 }
