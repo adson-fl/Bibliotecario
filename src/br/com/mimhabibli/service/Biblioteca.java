@@ -1,5 +1,6 @@
 package br.com.mimhabibli.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -83,9 +84,16 @@ public class Biblioteca {
             throw new LivroIndisponivelException("O livro esta indisponivel");
         }
         if(contarEmprestimosAtivos(usuario) >= usuario.getLimiteLivros()) { 
-            throw new LimiteEmprestimosException("Usuario atigiu o limiote de emprestimos");
+            throw new LimiteEmprestimosException("Usuario atingiu o limite de emprestimos");
         }
         
+        livro.emprestar();
 
+        Emprestimo emprestimo = new Emprestimo(livro, usuario, LocalDate.now());
+        
+        emprestimos.add(emprestimo);
+
+        return emprestimo;
     }
+
 }
