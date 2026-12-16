@@ -107,12 +107,12 @@ public class Biblioteca {
 
     }
     public double devolver(String isbn){
-        String normalizar = isbn.trim();
-        for(Emprestimo empretado: listarEmprestimosAtivos()){
-            if(empretado.getLivro().getIsbn().equalsIgnoreCase(normalizar)){
-                empretado.getLivro().devolver();
-                empretado.registrarDevolucao(LocalDate.now());
-                return empretado.calcularMulta();
+        String isbnPadrao = isbn.trim();
+        for(Emprestimo emprestimo: listarEmprestimosAtivos()){
+            if(emprestimo.getLivro().getIsbn().equalsIgnoreCase(isbnPadrao)){
+                emprestimo.getLivro().devolver();
+                emprestimo.registrarDevolucao(LocalDate.now());
+                return emprestimo.calcularMulta();
             }
         }
         throw new RegistroNaoEncontradoException("Isbn não localizado");
