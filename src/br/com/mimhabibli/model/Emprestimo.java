@@ -42,7 +42,7 @@ public class Emprestimo {
     }
     public long diasDeAtraso(){
         LocalDate dtReferencia;
-        if (estaAtivo() == true) {
+        if (estaAtivo()) {
             dtReferencia = LocalDate.now();
         }
         else{
@@ -56,7 +56,7 @@ public class Emprestimo {
     }
     private String mensagemDoEstaAtivo(){
         String texto;
-        if(estaAtivo() == true){
+        if(estaAtivo()){
             texto = "Emprestado";
         }
         else{

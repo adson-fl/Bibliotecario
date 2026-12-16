@@ -16,7 +16,7 @@ public class Biblioteca {
     private final List<Emprestimo> emprestimos = new ArrayList<>();
 
     public void cadastrarLivro(Livro livro){
-        if(livros.contains(livro) == true){
+        if(livros.contains(livro)){
             throw new CadastroRepetidoException("Livro já cadastrado");
         }
         livros.add(livro);
@@ -69,7 +69,7 @@ public class Biblioteca {
         long qtdEmprestimoAtivo = 0;
 
         for(Emprestimo emprestimo: emprestimos){
-            if(emprestimo.estaAtivo() == true && emprestimo.getUsuario().getId().equals(usuario.getId())){
+            if(emprestimo.estaAtivo() && emprestimo.getUsuario().getId().equals(usuario.getId())){
                 qtdEmprestimoAtivo++;
             }
         }
@@ -83,7 +83,7 @@ public class Biblioteca {
         if(!livro.estaDisponivel()){
             throw new LivroIndisponivelException("O livro esta indisponivel");
         }
-        if(contarEmprestimosAtivos(usuario) >= usuario.getLimiteLivros()) { 
+        if(contarEmprestimosAtivos(usuario) >= usuario.getLimiteLivros()) {
             throw new LimiteEmprestimosException("Usuario atingiu o limite de emprestimos");
         }
         
@@ -95,5 +95,29 @@ public class Biblioteca {
 
         return emprestimo;
     }
+    
+    public List<Emprestimo> listarEmprestimosAtivos(){
+        List<Emprestimo> emprestimosAtivos = new ArrayList<>();
+        for(Emprestimo emprestimo: emprestimos){
+            if(emprestimo.estaAtivo()){
+                emprestimosAtivos.add(emprestimo);
+                }
+        }
+        return emprestimosAtivos;
 
+    }
+    public double devolver(String isbn){
+        String normalizar = isbn.trim();
+        for(Emprestimo empretado: listarEmprestimosAtivos()){
+            if(empretado.getLivro().getIsbn().equalsIgnoreCase(normalizar)){
+                empretado.getLivro().devolver();
+                empretado.registrarDevolucao(LocalDate.now());
+                return empretado.calcularMulta();
+            }
+        }
+        throw new RegistroNaoEncontradoException("Isbn não localizado");
+        
+    }
 }
+
+
